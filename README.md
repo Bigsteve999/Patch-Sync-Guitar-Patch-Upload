@@ -10,6 +10,8 @@ Unofficial hobby project. Not made, approved or supported by Blackstar. It conta
 | Windows PC or Mac | The web page (`index.html`) in Chrome or Edge |
 | iPhone or iPad | The same web page in the free Bluefy browser. Safari and Chrome on iPhone can't use Bluetooth from a web page |
 
+Three banks to try: `beam-bank-green-day.json`, `beam-bank-oasis.json` and `beam-bank-sum-41.json`.
+
 ## Before you use it
 - **Tested on one Beam Mini and one Android phone.** The web page has only been run against a simulated amp so far, and nobody has tried it on an iPhone or Mac. It has not been tried on a Beam Solo or any other amp, and only looks for a Beam Mini. An amp firmware update could break it.
 - Loading a bank **replaces slots 1 to 4**. Slot 5 is left alone. The app saves what was there first, and "Undo last load" puts it back.
@@ -34,6 +36,6 @@ Open it, open a bank file, press **Load onto amp** and choose BEAM MINI BLE. Clo
 Add `patch-sync-bank.skill` in Claude's skills settings. Code execution must be on. Then ask for a bank by band, song or player, and say which guitar you have. Claude can't hear the result, so treat every bank as a starting point.
 
 ## Build it yourself
-Source is in `app/`. `build.sh` needs a JDK, plus `aapt2`, `r8.jar`, `apksig.jar` and `android.jar` (API 34) in a `tools` folder next to `app`. It makes its own signing key, so your build won't install over this one without uninstalling first.
+The source is in `patch-sync-code.zip`: the Android app in `app`, the skill in `skill`. The web page is just `index.html`. `build.sh` needs a JDK, plus `aapt2`, `r8.jar`, `apksig.jar` and `android.jar` (API 34) in a `tools` folder next to `app`. It makes its own signing key, so your build won't install over this one without uninstalling first.
 
 Band names are only used to describe the sounds. No connection with any artist.
