@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="uk.beambank.app" android:versionCode="5" android:versionName="1.4">
+  <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="34"/>
+  <uses-feature android:name="android.hardware.bluetooth_le" android:required="true"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+  <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+  <application android:label="Patch Sync" android:icon="@mipmap/ic_launcher" android:theme="@style/App" android:allowBackup="true">
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <intent-filter android:label="Open in Patch Sync"><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="content"/><data android:mimeType="application/json"/><data android:mimeType="text/plain"/><data android:mimeType="application/octet-stream"/></intent-filter>
+      <intent-filter android:label="Patch Sync"><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/>
+        <data android:mimeType="application/json"/><data android:mimeType="text/plain"/><data android:mimeType="application/octet-stream"/></intent-filter>
+    </activity>
+  </application>
+</manifest>
